@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: pep-mcp-server
+Version: 0.1.0
+Summary: MCP server for listing and retrieving active Python PEPs
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: fastmcp
+Requires-Dist: httpx
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23.0; extra == "dev"
