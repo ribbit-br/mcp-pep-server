@@ -41,7 +41,8 @@ async def get_pep(
 
 def main() -> None:
     """Run the MCP server."""
-    mcp.run()
+    # Explicit stdio avoids accidental FASTMCP_TRANSPORT overrides from the environment.
+    mcp.run(transport="stdio")
 
 
 if __name__ == "__main__":

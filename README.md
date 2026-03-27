@@ -52,20 +52,33 @@ docker run --rm -i pep-mcp-server:latest
 
 ### Cursor MCP (Docker)
 
-Use `-i` (required). Example:
+**You do not put PEP or GitHub URLs in `mcp.json`.** Cursor only needs the command that runs the server; listing and fetching PEPs happens inside the process when tools run.
+
+Use `-i` (required for stdio). Optional `-e` lines silence the startup banner and pin transport:
 
 ```json
 {
   "mcpServers": {
     "pep": {
       "command": "docker",
-      "args": ["run", "--rm", "-i", "pep-mcp-server:latest"]
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-e",
+        "FASTMCP_TRANSPORT=stdio",
+        "-e",
+        "FASTMCP_SHOW_SERVER_BANNER=false",
+        "pep-mcp-server:latest"
+      ]
     }
   }
 }
 ```
 
 If the image is not on this machine yet, build it once from the project directory (see above).
+
+If the MCP log shows `Found 0 tools` but `listOfferingsForUI` / `Not connected` warnings, that is often a Cursor UI race or a separate UI listing path; try reloading the window or invoking a tool from chat. The server still exposes three tools over stdio (verified with the MCP Python client).
 
 ## Tool Contracts
 
